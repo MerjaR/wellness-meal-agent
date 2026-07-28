@@ -1,7 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { MealSpec } from "./spec.js";
 import type { PlannerResult } from "./planner.js";
-import { langfuse } from "./tracing.js";
+import { langfuse, tracingEnabled } from "./tracing.js";
 
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 const MODEL = "claude-sonnet-4-6";
@@ -78,6 +78,9 @@ export async function runReviewer(
   planned: PlannerResult,
 ): Promise<ReviewResult> {
   const trace = langfuse.trace({ name: "reviewer-agent", input: { spec, planned } });
+  if (tracingEnabled) {
+    console.log(`[langfuse] reviewer trace: ${trace.getTraceUrl()}`);
+  }
 
   if (!planned.nutrition) {
     const feedback = `No verified nutrition data was found for "${planned.recipeName}". Call get_recipe_nutrition on that exact recipe title before submitting it.`;

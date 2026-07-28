@@ -2,7 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { getAnthropicTools, callMcpTool, extractToolResult } from "./mcpClient.js";
 import type { MealSpec } from "./spec.js";
-import { langfuse } from "./tracing.js";
+import { langfuse, tracingEnabled } from "./tracing.js";
 
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 const MODEL = "claude-sonnet-4-6";
@@ -67,6 +67,9 @@ export async function runPlanner(
   const tools: Anthropic.Tool[] = [...mcpTools, submitSelectionTool];
 
   const trace = langfuse.trace({ name: "planner-agent", input: { spec, feedback } });
+  if (tracingEnabled) {
+    console.log(`[langfuse] planner trace: ${trace.getTraceUrl()}`);
+  }
 
   const messages: Anthropic.MessageParam[] = [
     { role: "user", content: specToPrompt(spec) },
