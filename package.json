@@ -1,0 +1,24 @@
+{
+  "name": "wellness-meal-agent",
+  "version": "0.1.0",
+  "description": "Planner/Reviewer multi-agent demo: proposes a meal against a user-supplied nutrition spec by calling the wellness-mcp-server MCP tools, with Langfuse tracing of every agent step and tool call.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.115.0",
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "dotenv": "^17.4.2",
+    "langfuse": "^3.38.20",
+    "prompts": "^2.4.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/prompts": "^2.4.9",
+    "tsx": "^4.23.1",
+    "typescript": "^5.7.0"
+  }
+}
